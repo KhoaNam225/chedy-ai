@@ -1,26 +1,20 @@
+import { MultiServerMCPClient } from "@langchain/mcp-adapters";
 import { createAgent, tool } from "langchain";
 import * as z from "zod";
 
-// const client = new MultiServerMCPClient({
-//   playwright: {
-//     transport: "stdio",
-//     command: "pnpm",
-//     args: ["dlx", "@playwright/mcp@latest"],
-//   },
-// });
-
-// const tools = await client.getTools();
-const getWeather = tool((input) => `It's always sunny in ${input.city}!`, {
-  name: "get_weather",
-  description: "Get the weather for a given city",
-  schema: z.object({
-    city: z.string().describe("The city to get the weather for"),
-  }),
+const client = new MultiServerMCPClient({
+  playwright: {
+    transport: "stdio",
+    command: "pnpm",
+    args: ["dlx", "@playwright/mcp@latest"],
+  },
 });
 
+const playwrightTools = await client.getTools();
+
 const agent = createAgent({
-  model: "ollama:gemma4:12b-mlx",
-  tools: [getWeather],
+  model: "ollama:gemma4:26b-mlx",
+  tools: playwrightTools,
 });
 let thinkingStart = false;
 let thinkingEnd = false;
@@ -31,14 +25,14 @@ for await (const [token, _] of await agent.stream(
       {
         role: "user",
         content:
-          "Tell me what you can do related to weather forecast and tell me What's the weather like in Perth?",
+          "My address is 13 Belfast St WA, 6062 Australia. I want you to open google maps in a browser and show me the way to BHP building in Perth. Tell me how long to get there by car using the direction feature",
       },
     ],
   },
   { streamMode: "messages" },
 )) {
   if (!token.contentBlocks) continue;
-
+  // console.log(token.contentBlocks);
   const reasoning = token.contentBlocks.filter(
     (block) => block.type === "reasoning",
   );
