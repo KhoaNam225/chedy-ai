@@ -209,19 +209,22 @@ importers:
     dependencies:
       '@langchain/anthropic':
         specifier: ^1.4.0
-        version: 1.4.0(@langchain/core@1.1.48)
+        version: 1.4.0(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
       '@langchain/core':
         specifier: ^1.1.48
-        version: 1.1.48
+        version: 1.1.48(openai@6.42.0(zod@4.4.3))
       '@langchain/mcp-adapters':
         specifier: ^1.1.3
-        version: 1.1.3(@cfworker/json-schema@4.1.1)(@langchain/core@1.1.48)(@langchain/langgraph@1.3.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3))
+        version: 1.1.3(@cfworker/json-schema@4.1.1)(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(@langchain/langgraph@1.3.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3))
       '@langchain/ollama':
         specifier: ^1.2.7
-        version: 1.2.7(@langchain/core@1.1.48)
+        version: 1.2.7(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
+      '@langchain/openrouter':
+        specifier: ^0.3.0
+        version: 0.3.0(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod@4.4.3)
       langchain:
         specifier: ^1.4.4
-        version: 1.4.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))
+        version: 1.4.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(openai@6.42.0(zod@4.4.3))(zod-to-json-schema@3.25.2(zod@4.4.3))
       zod:
         specifier: ^4.4.3
         version: 4.4.3
@@ -467,6 +470,18 @@ packages:
 
   '@langchain/ollama@1.2.7':
     resolution: {integrity: sha512-7Gu17q1dn4nKGB3ZYJyaaL8H/2k7LHvcL6V25S8cVDniTTSvd0fWzI5MzPJvbf9WPxBhvmf+rDDLAhOWljHEtQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@langchain/core': ^1.0.0
+
+  '@langchain/openai@1.4.7':
+    resolution: {integrity: sha512-i1YLV4pWbGC6W8m0ZNpLObJuf1nyU4o8aWyX4AF9fHn7eM67HfIJWQ5n5XzcCpuSa41otrxA9jvH5XRKwI1qDA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@langchain/core': ^1.1.48
+
+  '@langchain/openrouter@0.3.0':
+    resolution: {integrity: sha512-+PY46xgbp2rVWvzD9U3aYtA+wU/gofcEDFK83Ic//ksWQjIuog9AjVcQIonY+QiSLwoPNUOEm2YE0mF5mGpilg==}
     engines: {node: '>=20'}
     peerDependencies:
       '@langchain/core': ^1.0.0
@@ -806,6 +821,17 @@ packages:
   once@1.4.0:
     resolution: {integrity: sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==}
 
+  openai@6.42.0:
+    resolution: {integrity: sha512-1WFEt/uXMXOLhYRNkgJWo08Y2YNvNwpVU72K7ibrWgWpNOXd4VojXLbe6SQ4bLiUQ3Y8jz4IiyVkylJCL1DtZg==}
+    peerDependencies:
+      ws: ^8.18.0
+      zod: ^3.25 || ^4.0
+    peerDependenciesMeta:
+      ws:
+        optional: true
+      zod:
+        optional: true
+
   p-finally@1.0.0:
     resolution: {integrity: sha512-LICb2p9CB7FS+0eR1oqWnHhp0FljGLZCWBE9aix0Uye9W8LTQPwMTYVGWQWIw9RdQiDg4+epXQODwIYJtSJaow==}
     engines: {node: '>=4'}
@@ -1059,18 +1085,18 @@ snapshots:
     dependencies:
       hono: 4.12.23
 
-  '@langchain/anthropic@1.4.0(@langchain/core@1.1.48)':
+  '@langchain/anthropic@1.4.0(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))':
     dependencies:
       '@anthropic-ai/sdk': 0.95.2(zod@4.4.3)
-      '@langchain/core': 1.1.48
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
       zod: 4.4.3
 
-  '@langchain/core@1.1.48':
+  '@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3))':
     dependencies:
       '@cfworker/json-schema': 4.1.1
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.7.4
+      langsmith: 0.7.4(openai@6.42.0(zod@4.4.3))
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.4.3
@@ -1081,25 +1107,25 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.0.4(@langchain/core@1.1.48)':
+  '@langchain/langgraph-checkpoint@1.0.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))':
     dependencies:
-      '@langchain/core': 1.1.48
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
       uuid: 14.0.0
 
-  '@langchain/langgraph-sdk@1.9.15(@langchain/core@1.1.48)':
+  '@langchain/langgraph-sdk@1.9.15(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))':
     dependencies:
-      '@langchain/core': 1.1.48
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
       '@langchain/protocol': 0.0.16
       '@types/json-schema': 7.0.15
       p-queue: 9.3.0
       p-retry: 7.1.1
       uuid: 14.0.0
 
-  '@langchain/langgraph@1.3.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)':
+  '@langchain/langgraph@1.3.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)':
     dependencies:
-      '@langchain/core': 1.1.48
-      '@langchain/langgraph-checkpoint': 1.0.4(@langchain/core@1.1.48)
-      '@langchain/langgraph-sdk': 1.9.15(@langchain/core@1.1.48)
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
+      '@langchain/langgraph-checkpoint': 1.0.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
+      '@langchain/langgraph-sdk': 1.9.15(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
       '@langchain/protocol': 0.0.16
       '@standard-schema/spec': 1.1.0
       uuid: 14.0.0
@@ -1112,10 +1138,10 @@ snapshots:
       - svelte
       - vue
 
-  '@langchain/mcp-adapters@1.1.3(@cfworker/json-schema@4.1.1)(@langchain/core@1.1.48)(@langchain/langgraph@1.3.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3))':
+  '@langchain/mcp-adapters@1.1.3(@cfworker/json-schema@4.1.1)(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(@langchain/langgraph@1.3.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3))':
     dependencies:
-      '@langchain/core': 1.1.48
-      '@langchain/langgraph': 1.3.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
+      '@langchain/langgraph': 1.3.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)
       '@modelcontextprotocol/sdk': 1.29.0(@cfworker/json-schema@4.1.1)(zod@4.4.3)
       debug: 4.4.3
       zod: 4.4.3
@@ -1125,10 +1151,29 @@ snapshots:
       - '@cfworker/json-schema'
       - supports-color
 
-  '@langchain/ollama@1.2.7(@langchain/core@1.1.48)':
+  '@langchain/ollama@1.2.7(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))':
     dependencies:
-      '@langchain/core': 1.1.48
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
       ollama: 0.6.3
+
+  '@langchain/openai@1.4.7(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))':
+    dependencies:
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
+      js-tiktoken: 1.0.21
+      openai: 6.42.0(zod@4.4.3)
+      zod: 4.4.3
+    transitivePeerDependencies:
+      - ws
+
+  '@langchain/openrouter@0.3.0(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod@4.4.3)':
+    dependencies:
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
+      '@langchain/openai': 1.4.7(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
+      eventsource-parser: 3.1.0
+      openai: 6.42.0(zod@4.4.3)
+    transitivePeerDependencies:
+      - ws
+      - zod
 
   '@langchain/protocol@0.0.16': {}
 
@@ -1432,12 +1477,12 @@ snapshots:
 
   json-schema-typed@8.0.2: {}
 
-  langchain@1.4.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3)):
+  langchain@1.4.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(openai@6.42.0(zod@4.4.3))(zod-to-json-schema@3.25.2(zod@4.4.3)):
     dependencies:
-      '@langchain/core': 1.1.48
-      '@langchain/langgraph': 1.3.4(@langchain/core@1.1.48)(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)
-      '@langchain/langgraph-checkpoint': 1.0.4(@langchain/core@1.1.48)
-      langsmith: 0.7.4
+      '@langchain/core': 1.1.48(openai@6.42.0(zod@4.4.3))
+      '@langchain/langgraph': 1.3.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))(zod-to-json-schema@3.25.2(zod@4.4.3))(zod@4.4.3)
+      '@langchain/langgraph-checkpoint': 1.0.4(@langchain/core@1.1.48(openai@6.42.0(zod@4.4.3)))
+      langsmith: 0.7.4(openai@6.42.0(zod@4.4.3))
       zod: 4.4.3
     transitivePeerDependencies:
       - '@opentelemetry/api'
@@ -1451,9 +1496,11 @@ snapshots:
       - ws
       - zod-to-json-schema
 
-  langsmith@0.7.4:
+  langsmith@0.7.4(openai@6.42.0(zod@4.4.3)):
     dependencies:
       p-queue: 6.6.2
+    optionalDependencies:
+      openai: 6.42.0(zod@4.4.3)
 
   math-intrinsics@1.1.0: {}
 
@@ -1488,6 +1535,10 @@ snapshots:
   once@1.4.0:
     dependencies:
       wrappy: 1.0.2
+
+  openai@6.42.0(zod@4.4.3):
+    optionalDependencies:
+      zod: 4.4.3
 
   p-finally@1.0.0: {}
 
